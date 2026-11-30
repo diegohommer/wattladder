@@ -918,7 +918,7 @@
 
 \begin{frame}
   \frametitle{The Decision, Step by Step}
-  % Algorithm 3.1 of the thesis at tier i < J, with the margin delta; red
+  % Algorithm 4.1 of the thesis at tier i < J, with the margin delta; red
   % marks what WattLadder adds to escalation by confidence alone
   \centering
   {\small\renewcommand{\arraystretch}{1.12}
@@ -936,7 +936,7 @@
     {\color{InfGray}11} & {\color{InfRed}\textbf{if} $C_{k^*} < (1-\delta)\,C_{i+1}$ \textbf{then} $\mathit{next} \leftarrow k^*$} \\
     {\color{InfGray}12} & pass $q$ to tier $\mathit{next}$
   \end{tabular}}
-  \source{The decision of tier $i < J$ on a query $q$ (thesis Algorithm 3.1);
+  \source{The decision of tier $i < J$ on a query $q$ (thesis Algorithm 4.1);
     $W_i$: the tier's last 1,000 confidences}
   \note{Fala: Esse é o algoritmo que o fluxograma resume. As linhas 2 a 5 são
     a primeira decisão, quando a pergunta chega: calcular os custos de cima
@@ -949,7 +949,7 @@
 
 \begin{frame}
   \frametitle{One Query, Busy vs.\ Idle OLT}
-  % The thesis's worked example (Table "Algorithm 3.1 on one query"), with
+  % The thesis's worked example (Table "Algorithm 4.1 on one query"), with
   % round, hypothetical energies; the ONU's cost is computed first
   \centering
   \renewcommand{\arraystretch}{1.25}

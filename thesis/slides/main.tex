@@ -15,6 +15,7 @@
 \usepackage{environ}
 \usepackage{booktabs}
 \usepackage{tikz}
+\usepackage{fontawesome5}
 \usetikzlibrary{positioning,arrows.meta,calc}
 
 \usetheme{Inf}
@@ -857,7 +858,27 @@
 
 \begin{frame}
   \frametitle{Thank you!}
-  \InfContacts
+  % The theme's \InfContacts (name, institute, logo), with the author's contacts
+  % and the code's repository between the institute and the logo
+  \parbox{\textwidth}{%
+    \centering
+    {\bfseries \insertauthor}~\\
+    {\small \insertinstitute}~\\
+    \vspace{14pt}
+    {\small
+      \renewcommand{\arraystretch}{1.35}%
+      \begin{tabular}{@{}c@{\hspace{6pt}}l@{}}
+        \textcolor{InfRed}{\faEnvelope}
+          & \href{mailto:diegohommeramorim@gmail.com}{diegohommeramorim@gmail.com} \\
+        \textcolor{InfRed}{\faLinkedin}
+          & \href{https://www.linkedin.com/in/diegohommer/}{linkedin.com/in/diegohommer} \\
+        \textcolor{InfRed}{\faGithub}
+          & \href{https://github.com/diegohommer/wattladder}{github.com/diegohommer/wattladder} \\
+      \end{tabular}%
+    }~\\
+    \vspace{18pt}
+    \includegraphics[width=0.2\paperwidth]{inf-logo-white.pdf}
+  }
   \note{Fala: Muito obrigado pela atenção. Eu queria agradecer a todos pela
     presença e aos meus orientadores, o professor Gabriel Nazar e o professor
     Dennis Balreira, pelo auxílio durante o trabalho. Fico à disposição para

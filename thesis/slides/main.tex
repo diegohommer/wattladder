@@ -582,7 +582,9 @@
   \note{A tier decides before the OLT has seen the query, so the OLT has to
     tell the tiers below what one more query would cost it: about 5 J if it
     joins a batch already running, about 840 J if it finds the OLT idle. It
-    weighs the two by the share of the time it has been busy. We compare two
+    weighs the two by the share of the time it has been busy, and sends the
+    result per prompt and per generated token, which each tier multiplies by
+    the lengths of its query. We compare two
     ways of getting this report to the tiers. The timetable is learned in
     advance, one rate per hour for weekdays and weekends, built in rounds over
     a calibration month, since the rate depends on the table itself. The
@@ -595,7 +597,10 @@
     pergunta entra num lote que já está rodando, ela acrescenta uns 5 joules;
     se encontra a OLT ociosa, uns 840. Como a camada não sabe qual dos dois
     vai acontecer, a OLT mistura os dois casos de acordo com a fração do tempo
-    em que esteve ocupada, que é esse b na faixa de cima. E a gente compara
+    em que esteve ocupada, que é esse b na faixa de cima. Na prática ela manda
+    isso por token, de prompt e de resposta, e cada camada multiplica pelo
+    tamanho da sua pergunta; os 5 e os 840 joules são o que isso dá numa
+    pergunta típica. E a gente compara
     duas maneiras de fazer esse valor chegar nas camadas. A primeira é o
     timetable, uma tabela aprendida com antecedência, com um valor para cada
     hora do dia, separando dias úteis e fim de semana, calculada num mês de

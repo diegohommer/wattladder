@@ -31,15 +31,20 @@
 
   % The report, across the width of both cards
   \node[draw=InfLightGray, fill=InfLightGray!15, rounded corners=4pt, line width=0.6pt,
-        minimum width=13.6cm, minimum height=1.5cm] (band) at (0, 0.35) {};
+        minimum width=13.6cm, minimum height=1.5cm] (band) at (0, 0.6) {};
   \node[font=\small\bfseries, text=InfRed, anchor=west]
     at ([xshift=0.35cm]band.west) {\begin{tabular}{@{}l@{}}what one more\\
       query adds\end{tabular}};
-  \node[font=\Large] at (-0.85, 0.35) {$r_J = b\, r_{\mathrm{busy}} + (1 - b)\, r_{\mathrm{idle}}$};
+  \node[font=\Large] at (-0.85, 0.6) {$r_J = b\, r_{\mathrm{busy}} + (1 - b)\, r_{\mathrm{idle}}$};
   \node[font=\footnotesize, text=InfGray, anchor=west, align=left]
-    at (2.95, 0.35) {$r_{\mathrm{busy}}$: joins a batch, $\approx$5~J\\[1pt]
-      $r_{\mathrm{idle}}$: finds it idle, $\approx$840~J\\[1pt]
+    at (2.95, 0.6) {$r_{\mathrm{busy}}$: joins a batch\\[1pt]
+      $r_{\mathrm{idle}}$: finds it idle\\[1pt]
       $b$: share of the time busy};
+  % The report is a pair of rates, per prompt and per generated token; the joules
+  % are what they add up to for a query of the mean lengths (122 + 251 tokens)
+  \node[font=\footnotesize, text=InfGray] at (0, -0.4)
+    {sent per prompt and per generated token; for a typical query,
+     $r_{\mathrm{busy}}$ adds $\approx$5~J and $r_{\mathrm{idle}}$ $\approx$840~J};
 
   %--- Timetable: one rate per hour, weekdays and weekends
   \strategycard{-3.5}{Timetable}{learned in advance}

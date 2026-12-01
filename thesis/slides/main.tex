@@ -540,7 +540,7 @@
       {every source brought to one boundary:\\ all the system draws to answer a query}
       {\begin{tabular}{@{}c@{}}Cai et al., 2026; Renney et al., 2026;\\ Elsworth et al., 2025; Uptime Institute, 2025\end{tabular}}
     \panel{\input{figures/olt_batch_energy}}
-      {at the OLT, a generated token costs\\ 50$\times$ less in a batch of 64}
+      {phone and ONU: fixed rates; OLT: a generated\\ token costs 50$\times$ less in a batch of 64}
       {}
   \end{panelrow}
   \note{The rates in E come from here. Each tier's source measures something
@@ -552,25 +552,22 @@
     generated token costs 2.46 J alone and 0.047 J in a batch of 64, since a
     decode step reads the model's weights once for the whole batch; the prompt
     gains far less. The decisions count only the energy above idle, since the
-    hardware stays on wherever a query goes. Next: how the tiers learn what the
-    OLT costs right now.}
-  \note{Fala: Agora falta mostrar de onde vêm aquelas energias por token que
-    aparecem no E. Cada camada tem uma fonte diferente, e cada fonte mede uma
-    coisa diferente: a do celular mede só o chip; a da ONU mede a placa
-    inteira, direto na tomada; e a da OLT, que medimos nós mesmos, mede só a
-    placa da GPU. Para poder comparar as três, a gente traz todas para a mesma
-    fronteira, que é toda a energia que o sistema gasta para responder uma
-    pergunta, e por isso a energia da GPU da OLT é multiplicada por 2,44, que
-    acrescenta o resto do servidor, as máquinas reserva e o próprio prédio. E
-    aqui tem um detalhe importante, que é o gráfico da direita: rodando lotes
-    de 1 a 64 perguntas na L4, um token gerado custa 2,46 joules quando a
-    pergunta roda sozinha e só 0,047 num lote de 64, ou seja, cerca de 50
-    vezes menos. Isso acontece porque, na geração, o que limita é a leitura da
-    memória, e o lote lê os pesos do modelo uma vez só para todas as
-    perguntas; já o prompt, que é limitado pela computação, quase não muda.
-    Então o custo de uma pergunta na OLT depende de quantas outras estão
-    rodando junto com ela, e as camadas de baixo precisam saber disso na hora
-    de decidir.}
+    hardware stays on wherever a query goes. So the phone's and the ONU's rates
+    in E are fixed, while the OLT's depend on the batch. Next: how the tiers learn
+    what the OLT costs right now.}
+  \note{Fala: Lembram do E? Ele precisa de duas energias por token em cada
+    camada, uma pro prompt e uma pra resposta, e é daqui que elas vêm. Cada
+    camada tem uma fonte, e cada fonte mede uma coisa diferente: no celular, só
+    o chip; na ONU, a placa inteira, na tomada; e na OLT, a placa da GPU, que a
+    gente mediu. Pra comparar, a gente traz tudo pra mesma fronteira, que é tudo
+    que o sistema gasta pra responder uma pergunta. Por isso a OLT é
+    multiplicada por 2,44, que é o resto do servidor, as máquinas reserva e o
+    prédio. E o ponto mais importante tá no gráfico: na OLT, um token gerado
+    custa 2,46 joules quando a pergunta roda sozinha e 0,047 num lote de 64,
+    cinquenta vezes menos, porque gerar é limitado pela memória e o lote lê os
+    pesos do modelo uma vez só pra todo mundo. Então, no celular e na ONU essas
+    taxas são fixas; na OLT, não: dependem de quantas perguntas estão rodando
+    junto.}
 \end{frame}
 
 \begin{frame}
@@ -579,8 +576,9 @@
   % learned in advance or sent live on the PON
   \centering
   \input{figures/olt_cost_report}\unskip
-  \note{A tier decides before the OLT has seen the query, so the OLT has to
-    tell the tiers below what one more query would cost it: about 5 J if it
+  \note{Unlike the phone's and the ONU's, the OLT's rates in E change over
+    time, so the OLT itself reports them. A tier decides before the OLT has seen
+    the query, so the OLT has to tell the tiers below what one more query would cost it: about 5 J if it
     joins a batch already running, about 840 J if it finds the OLT idle. It
     weighs the two by the share of the time it has been busy, and sends the
     result per prompt and per generated token, which each tier multiplies by
@@ -591,25 +589,20 @@
     broadcast is live: every 10 seconds the OLT sends the rate of its last
     5 minutes downstream, and since a PON sends every downstream frame to
     every ONU, one frame per port reaches all of them.}
-  \note{Fala: Só que tem um problema: a camada decide antes de a pergunta
-    chegar na OLT, então a OLT precisa avisar as camadas de baixo quanto uma
-    pergunta a mais custaria pra ela. Lembrando do slide da lacuna: se a
-    pergunta entra num lote que já está rodando, ela acrescenta uns 5 joules;
-    se encontra a OLT ociosa, uns 840. Como a camada não sabe qual dos dois
-    vai acontecer, a OLT mistura os dois casos de acordo com a fração do tempo
-    em que esteve ocupada, que é esse b na faixa de cima. Na prática ela manda
-    isso por token, de prompt e de resposta, e cada camada multiplica pelo
-    tamanho da sua pergunta; os 5 e os 840 joules são o que isso dá numa
-    pergunta típica. E a gente compara
-    duas maneiras de fazer esse valor chegar nas camadas. A primeira é o
-    timetable, uma tabela aprendida com antecedência, com um valor para cada
-    hora do dia, separando dias úteis e fim de semana, calculada num mês de
-    calibração; a célula vermelha, por exemplo, dias úteis das 14 às 15 horas,
-    é a média das 20 horas desse tipo no mês. A segunda é o broadcast, que é
-    ao vivo: a cada 10 segundos, a OLT envia o valor dos seus últimos 5
-    minutos. E aqui a PON ajuda bastante, porque tudo que a OLT manda na
-    descida já chega em todas as ONUs da porta, então uma única mensagem por
-    porta alcança todas as casas.}
+  \note{Fala: Então, diferente do celular e da ONU, as taxas da OLT no E mudam
+    com o tempo, e é a própria OLT que tem que informar. E como a camada decide
+    antes de a pergunta chegar lá, a OLT precisa dizer quanto uma pergunta a
+    mais custaria pra ela: se a pergunta entra num lote que já tá rodando, uns
+    5 joules; se encontra a OLT parada, uns 840. Como ninguém sabe qual dos dois
+    vai acontecer, a OLT mistura os dois pelo tempo que passou ocupada, que é
+    esse b. Ela manda isso por token, e cada camada multiplica pelo tamanho da
+    sua pergunta. E a gente compara duas formas de esse valor chegar nas
+    camadas. O timetable é uma tabela aprendida antes, com um valor por hora,
+    pra dias úteis e fim de semana; a célula vermelha, por exemplo, é a média
+    das 14 às 15 nos dias úteis do mês de calibração. O broadcast é ao vivo: a
+    cada 10 segundos a OLT manda o valor dos últimos 5 minutos. E como na PON
+    tudo que desce chega em todas as ONUs, uma mensagem por porta alcança todas
+    as casas.}
 \end{frame}
 
 \begin{frame}

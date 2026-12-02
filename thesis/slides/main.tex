@@ -658,7 +658,11 @@
     sem drift, com drift leve e com drift forte, e a linha cinza por trás é o
     dia típico. Cada execução tem um mês de calibração, em que o timetable é
     aprendido, e um mês de teste, com três sementes aleatórias, de mil a 20
-    mil casas. E para comparar as políticas tem um cuidado: uma política que
+    mil casas. E em cada cenário a gente roda cinco políticas: o WattLadder com
+    o timetable e com o broadcast, contra a decisão só por confiança, que é a
+    do RecServe, essa mesma decisão sem a ONU, pra ver quanto da economia vem
+    só de pular a ONU, e cada camada respondendo sozinha. E medimos energia,
+    acurácia, latência e tráfego. E para comparar as políticas tem um cuidado: uma política que
     sobe mais perguntas acerta mais, mas também gasta mais, então comparar no
     mesmo beta misturaria energia com acurácia. Por isso a gente compara na
     mesma acurácia: cada ponto do gráfico é um valor de beta, e lemos a

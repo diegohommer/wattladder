@@ -1,0 +1,38 @@
+% The simulator's modules and what passes between them (thesis Figure "Modules of
+% the simulator"), redrawn for the deck: solid boxes are modules, dashed boxes their
+% data, the event loop shaded as the core, and the OLT server in red, since it
+% batches the queries and computes the report of the slide "Learning the OLT's Cost".
+\begin{tikzpicture}[
+    font=\small,
+    module/.style={draw=InfBlack, thick, rounded corners=3pt, minimum width=2.9cm,
+                   minimum height=0.95cm, align=center, fill=InfWhite},
+    core/.style={module, fill=InfLightGray!30, font=\small\bfseries},
+    data/.style={draw=InfGray, dashed, text=InfGray, minimum width=2.9cm,
+                 minimum height=0.85cm, align=center},
+    flow/.style={-{Stealth[length=2mm]}, thick},
+    both/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick},
+    edge/.style={font=\small, align=center, inner sep=1.5pt}
+  ]
+  % The core, with the two modules it asks
+  \node[core] (loop) at (5.4,0) {Event loop};
+  \node[module] (routing) at (5.4,2.35) {Routing policy};
+  \node[module, draw=InfRed, text=InfRed] (olt) at (5.4,-2.35) {OLT server};
+
+  % Where the traffic and the costs come from
+  \node[module] (traffic) at (0,0) {Traffic generator};
+  \node[data] (sessions) at (0,2.35) {WildChat, BurstGPT,\\GSM8K questions};
+  \node[module] (energy) at (0,-2.35) {Energy model};
+
+  % What is replayed, and what comes out
+  \node[data] (answers) at (10.4,2.35) {Recorded answers};
+  \node[data] (results) at (10.4,0) {Energy, accuracy,\\latency, bytes};
+
+  \draw[flow, dashed, InfGray] (sessions) -- (traffic);
+  \draw[flow] (traffic) -- node[edge, above=1pt] {messages} (loop);
+  \draw[both] (loop) -- node[edge, align=right, left=3pt] {what the tier knows,\\where the query goes} (routing);
+  \draw[both] (loop) -- node[edge, align=left, right=3pt, text=InfRed] {queries, answers,\\the OLT's report $r_J$} (olt);
+  \draw[flow] (energy) -- node[edge, above=1pt, pos=0.62] {$r_{\mathrm{idle}}$, $r_{\mathrm{busy}}$,\\speeds} (olt);
+  \draw[flow] (energy) -- node[edge, sloped, above=1pt] {phone, ONU rates} (loop);
+  \draw[flow, dashed, InfGray] (answers) -- (loop);
+  \draw[flow, dashed, InfGray] (loop) -- (results);
+\end{tikzpicture}

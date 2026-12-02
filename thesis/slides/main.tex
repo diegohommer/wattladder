@@ -1047,6 +1047,28 @@
 \end{frame}
 
 \begin{frame}
+  \frametitle{The Simulator}
+  % The thesis's module diagram, for questions on how the simulator works; the
+  % next backup shows how its batching was validated against the GPU
+  \centering
+  \input{figures/simulator_modules}\unskip
+  \source{Modules of the simulator (thesis Figure 4.6): solid boxes are modules,
+    dashed boxes their data}
+  \note{Fala: O simulador acompanha uma OLT e as casas que ela atende, por
+    eventos: o relógio pula de um evento pro próximo, que pode ser uma mensagem
+    sendo enviada, uma pergunta chegando numa camada ou uma camada terminando
+    uma pergunta. O gerador de tráfego cria as mensagens a partir do WildChat e
+    do drift do BurstGPT. Em cada camada, o laço de eventos pergunta à política
+    de roteamento pra onde a pergunta vai, com o que aquela camada sabe naquele
+    momento. Ele não roda nenhum modelo: cada resposta é a que foi gravada pra
+    aquela pergunta. Na OLT, as perguntas entram no lote do servidor, que cobra
+    a energia de cada uma e calcula o relatório r J, mandado a cada 10 segundos
+    no broadcast. E o modelo de energia dá as taxas e as velocidades de todo
+    mundo. No fim sai, pra cada pergunta, a energia, se acertou, a latência e
+    os bytes.}
+\end{frame}
+
+\begin{frame}
   \frametitle{Batching Validation}
   \centering
   \includegraphics[width=0.92\textwidth]{batching_validation}

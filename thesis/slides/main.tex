@@ -290,7 +290,7 @@
     leva energia em conta? [clique]}
 \end{frame}
 
-\begin{frame}
+\begin{frame}[label=gap]
   \frametitle{The Gap}
   \LadderEnergyfalse
   % Captions instead of a takeaway, as on the slides before it
@@ -298,7 +298,8 @@
     \panel{\input{figures/tier_ladder}}
       {each tier escalates\\ on confidence alone}
       {}
-    \panel{\input{figures/energy_per_query}}
+    % Clicking the bars returns to the Energy Model slide (a jump made while presenting)
+    \panel{\hyperlink{energymodel}{\input{figures/energy_per_query}}}
       {energy one query adds:\\ at the OLT it swings with load}
       {}
   \end{panelrow}
@@ -531,7 +532,7 @@
     existia.}
 \end{frame}
 
-\begin{frame}
+\begin{frame}[label=energymodel]
   \frametitle{Energy Model}
   % Where the rates of E_j come from: each source at one boundary on the left,
   % and on the right the OLT's own measurement, which depends on the batch
@@ -539,7 +540,8 @@
     \panel{\input{figures/energy_sources}}
       {every source brought to one boundary:\\ all the system draws to answer a query}
       {\begin{tabular}{@{}c@{}}Cai et al., 2026; Renney et al., 2026;\\ Elsworth et al., 2025; Uptime Institute, 2025\end{tabular}}
-    \panel{\input{figures/olt_batch_energy}}
+    % Clicking the chart jumps back to the Gap slide, whose bars it explains
+    \panel{\hyperlink{gap}{\input{figures/olt_batch_energy}}}
       {phone and ONU: fixed rates; OLT: a generated\\ token costs 50$\times$ less in a batch of 64}
       {}
   \end{panelrow}

@@ -548,7 +548,8 @@
     plug, and the OLT's GPU card we measured ourselves. To compare them we bring
     each to one boundary, everything the system draws to answer a query: the
     OLT's GPU energy is multiplied by 2.44 for the rest of its server, the spare
-    machines and the building. On the right, our measurement of the OLT: a
+    machines and the building. On the right, the reason behind the Gap slide's 840 J vs 5 J, our
+    measurement of the OLT: a
     generated token costs 2.46 J alone and 0.047 J in a batch of 64, since a
     decode step reads the model's weights once for the whole batch; the prompt
     gains far less. The decisions count only the energy above idle, since the
@@ -562,8 +563,8 @@
     gente mediu. Pra comparar, a gente traz tudo pra mesma fronteira, que é tudo
     que o sistema gasta pra responder uma pergunta. Por isso a OLT é
     multiplicada por 2,44, que é o resto do servidor, as máquinas reserva e o
-    prédio. E o ponto mais importante tá no gráfico: na OLT, um token gerado
-    custa 2,46 joules quando a pergunta roda sozinha e 0,047 num lote de 64,
+    prédio. E o gráfico é o porquê daquela diferença que eu mostrei na lacuna,
+    entre os 840 e os 5 joules: na OLT, um token gerado custa 2,46 joules quando a pergunta roda sozinha e 0,047 num lote de 64,
     cinquenta vezes menos, porque gerar é limitado pela memória e o lote lê os
     pesos do modelo uma vez só pra todo mundo. Então, no celular e na ONU essas
     taxas são fixas; na OLT, não: dependem de quantas perguntas estão rodando

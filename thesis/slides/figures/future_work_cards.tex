@@ -1,8 +1,9 @@
-% Future work (thesis Section "Future Work") as two cards: how the tiers learn
-% the OLT's cost, and the tiers themselves, three numbered items each.
+% Future work (thesis Section "Future Work") as three cards: how the tiers learn
+% the OLT's cost, the tiers themselves, and the evaluation beyond the case
+% study, three numbered items each.
 \begin{tikzpicture}[
-    card/.style={draw=InfBlack, line width=1pt, rounded corners=4pt, minimum width=6.6cm,
-                 minimum height=4.2cm, fill=white, inner sep=0pt}
+    card/.style={draw=InfBlack, line width=1pt, rounded corners=4pt, minimum width=4.4cm,
+                 minimum height=4.6cm, fill=white, inner sep=0pt}
   ]
   % #1 x, #2 name (node), #3 title, #4 items
   \newcommand{\futurecard}[4]{%
@@ -11,20 +12,19 @@
       -- (#2.north west) -- (#2.north east) -- ([yshift=-0.6cm]#2.north east) -- cycle;
     \fill[InfBlack] ([yshift=-0.6cm]#2.north west) rectangle ([yshift=-0.3cm]#2.north east);
     \node[text=white, font=\normalsize\bfseries] at ([yshift=-0.3cm]#2.north) {#3};
-    \node[anchor=north west, font=\small] at ([xshift=0.35cm, yshift=-0.85cm]#2.north west)
-      {\begin{tabular}{@{}r@{\hspace{6pt}}l@{}}#4\end{tabular}};
+    \node[anchor=north west, font=\small] at ([xshift=0.2cm, yshift=-0.85cm]#2.north west)
+      {\begin{tabular}{@{}r@{\hspace{5pt}}l@{}}#4\end{tabular}};
   }
   \futurecard{0}{learn}{Learning the OLT's cost}
-    {{\color{InfRed}\bfseries 1.} & timetable and broadcast together, \\
-       & live only when the load departs \\[7pt]
-     {\color{InfRed}\bfseries 2.} & sudden drops: a failed PON port, \\
-       & a power cut \\[7pt]
-     {\color{InfRed}\bfseries 3.} & a stale timetable, or one shared \\
-       & across OLTs}
-  \futurecard{7.0}{tiers}{The tiers}
-    {{\color{InfRed}\bfseries 4.} & a cloud tier above the OLT \\[7pt]
-     {\color{InfRed}\bfseries 5.} & ONUs that batch, at a company \\
-       & or a university \\[7pt]
-     {\color{InfRed}\bfseries 6.} & a gateway fast enough to answer \\
-       & at an interactive pace}
+    {{\color{InfRed}\bfseries 1.} & timetable and broadcast \\ & together, live only \\ & when the load departs \\[6pt]
+     {\color{InfRed}\bfseries 2.} & sudden drops: a failed \\ & PON port, a power cut \\[6pt]
+     {\color{InfRed}\bfseries 3.} & a stale timetable, or \\ & one shared across OLTs}
+  \futurecard{4.6}{tiers}{The tiers}
+    {{\color{InfRed}\bfseries 4.} & a cloud tier above \\ & the OLT \\[6pt]
+     {\color{InfRed}\bfseries 5.} & ONUs that batch, at \\ & a company or university \\[6pt]
+     {\color{InfRed}\bfseries 6.} & a gateway fast enough \\ & for an interactive pace}
+  \futurecard{9.2}{eval}{Beyond the case study}
+    {{\color{InfRed}\bfseries 7.} & tasks and datasets \\ & beyond GSM8K \\[6pt]
+     {\color{InfRed}\bfseries 8.} & other models and \\ & model families \\[6pt]
+     {\color{InfRed}\bfseries 9.} & other escalation rules \\ & than the quantile test}
 \end{tikzpicture}

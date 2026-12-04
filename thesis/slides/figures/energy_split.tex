@@ -2,7 +2,8 @@
 % no drift (thesis Figure "Energy per query spent at each tier", data from
 % implementation/results/study/figures/data/energy_split.csv): confidence
 % alone against WattLadder with the broadcast and delta = 0. Plain TikZ, one
-% joule per 0.0118 cm; a segment too thin for its number has it on the left.
+% joule per 0.0118 cm; a segment too thin for its number has it on the left,
+% raised clear of the axis and of its neighbour.
 \begin{tikzpicture}
   \fill[InfLightGray] (-0.95,0.000) rectangle (0.95,0.407);
   \node[font=\scriptsize, text=InfBlack] at (0.00,0.203) {34};
@@ -12,9 +13,9 @@
   \node[font=\scriptsize, text=white] at (0.00,2.542) {214};
   \node[font=\small\bfseries, text=InfBlack, anchor=south] at (0.00,3.855) {322~J};
   \fill[InfLightGray] (2.15,0.000) rectangle (4.05,0.197);
-  \node[font=\scriptsize, text=InfBlack, anchor=east] at (2.10,-0.002) {17};
+  \node[font=\scriptsize, text=InfBlack, anchor=east, inner sep=0pt] at (2.07,0.115) {17};
   \fill[InfGray] (2.15,0.197) rectangle (4.05,0.427);
-  \node[font=\scriptsize, text=InfBlack, anchor=east] at (2.10,0.432) {20};
+  \node[font=\scriptsize, text=InfBlack, anchor=east, inner sep=0pt] at (2.07,0.37) {20};
   \fill[InfBlack] (2.15,0.427) rectangle (4.05,2.646);
   \node[font=\scriptsize, text=white] at (3.10,1.537) {188};
   \node[font=\small\bfseries, text=InfRed, anchor=south] at (3.10,2.696) {224~J};

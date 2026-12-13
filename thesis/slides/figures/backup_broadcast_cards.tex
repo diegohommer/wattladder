@@ -1,0 +1,32 @@
+% How the OLT's report would travel on a G-PON, against asking for it or hearing
+% it only on a home's own answers (thesis Sections "Passive Optical Networks",
+% "Energy-Aware Recursive Offloading" and "The Timetable and the Broadcast"), as
+% cards with a headline number, in the style of the savings cards, and a gray
+% band with what does not exist yet (thesis Section "Limitations").
+\begin{tikzpicture}[
+    card/.style={draw=#1, line width=1pt, rounded corners=4pt, minimum width=4.5cm,
+                 minimum height=3.85cm, fill=white, inner sep=0pt}
+  ]
+  % #1 x, #2 node name, #3 title, #4 number, #5 label, #6 color
+  \newcommand{\numbercard}[6]{%
+    \node[card=#6] (c#2) at (#1, 0) {};
+    \fill[#6, rounded corners=4pt] ([yshift=-0.6cm]c#2.north west)
+      -- (c#2.north west) -- (c#2.north east) -- ([yshift=-0.6cm]c#2.north east) -- cycle;
+    \fill[#6] ([yshift=-0.6cm]c#2.north west) rectangle ([yshift=-0.3cm]c#2.north east);
+    \node[text=white, font=\normalsize\bfseries] at ([yshift=-0.3cm]c#2.north) {#3};
+    \node[font=\fontsize{22}{24}\selectfont\bfseries, text=#6] at ([yshift=-1.3cm]c#2.north) {#4};
+    \node[text width=4.3cm, align=center, font=\small, text=InfGray, anchor=north]
+      at ([yshift=-1.9cm]c#2.north) {#5};
+  }
+  \numbercard{0}{down}{Broadcast}{1 message}
+    {per port every 10 s, to all\\ its ONUs, on a multicast\\ GEM port, as IPTV uses}{InfRed}
+  \numbercard{4.7}{poll}{Polling instead}{2,000 / s}
+    {requests from 20,000 ONUs,\\ each waiting for its own\\ upstream TDMA slot}{InfBlack}
+  \numbercard{9.4}{own}{Own answers only}{+10--16\%}
+    {energy when a home hears\\ the OLT's cost only on\\ its own answers}{InfBlack}
+  % what does not exist yet
+  \node[fill=InfLightGray!25, rounded corners=3pt, minimum width=13.9cm,
+        minimum height=0.75cm, font=\small, anchor=north]
+    at (4.7,-2.25) {Not yet: software to relay the report from the ONU to the
+      devices in the home};
+\end{tikzpicture}

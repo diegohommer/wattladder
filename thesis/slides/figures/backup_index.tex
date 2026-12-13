@@ -1,0 +1,39 @@
+% The backup slides by theme, each entry a link to its slide (the frames'
+% labels in main.tex), as four cards with a header strip like the savings cards.
+\begin{tikzpicture}[
+    card/.style={line width=1pt, rounded corners=4pt, minimum width=6.8cm,
+                 fill=white, inner sep=0pt, anchor=north}
+  ]
+  % #1 x, #2 y of the top, #3 height, #4 title, #5 entries, #6 color
+  \newcommand{\indexcard}[6]{%
+    \node[card, draw=#6, minimum height=#3] (c) at (#1, #2) {};
+    \fill[#6, rounded corners=4pt] ([yshift=-0.55cm]c.north west)
+      -- (c.north west) -- (c.north east) -- ([yshift=-0.55cm]c.north east) -- cycle;
+    \fill[#6] ([yshift=-0.55cm]c.north west) rectangle ([yshift=-0.3cm]c.north east);
+    \node[text=white, font=\small\bfseries] at ([yshift=-0.275cm]c.north) {#4};
+    \node[anchor=north west, font=\small, align=left, inner sep=0pt]
+      at ([xshift=0.3cm, yshift=-0.75cm]c.north west) {#5};
+  }
+  % one linked entry: label, title
+  \newcommand{\entry}[2]{{\color{InfRed}$\blacktriangleright$}~\hyperlink{#1}{#2}}
+  \indexcard{0}{0}{2.75cm}{The policy}{%
+    \entry{bk-decision}{The decision, step by step}\\[2pt]
+    \entry{bk-example}{One query, busy vs.\ idle OLT}\\[2pt]
+    \entry{bk-fixed}{Fixed rules: OLT alone, no ONU}}{InfBlack}
+  \indexcard{7.1}{0}{2.75cm}{Network and strategies}{%
+    \entry{bk-broadcast}{The broadcast in practice}\\[2pt]
+    \entry{bk-burden}{Communication burden}\\[2pt]
+    \entry{bk-timetable}{Learning the timetable}\\[2pt]
+    \entry{bk-why-timetable}{Why the timetable saves more}}{InfBlack}
+  \indexcard{0}{-3.0}{3.3cm}{Energy}{%
+    \entry{bk-energy}{Energy per query at each tier}\\[2pt]
+    \entry{bk-factor}{Where $\times$2.44 comes from}\\[2pt]
+    \entry{bk-measuring}{Measuring the OLT}\\[2pt]
+    \entry{bk-validation}{Batching validation}\\[2pt]
+    \entry{bk-sensitivity}{Sensitivity}}{InfRed}
+  \indexcard{7.1}{-3.0}{3.3cm}{Evaluation and data}{%
+    \entry{bk-targets}{Other accuracy targets}\hspace{0.5cm}\entry{bk-drift}{Drift model}\\[2pt]
+    \entry{bk-confidence}{How good is the confidence?}\\[2pt]
+    \entry{bk-simulator}{The simulator}\hspace{1.12cm}\entry{bk-traffic}{Traffic profiles}\\[2pt]
+    \entry{bk-kwh}{Savings in kWh}}{InfBlack}
+\end{tikzpicture}

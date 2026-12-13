@@ -1,0 +1,39 @@
+% How the timetable is learned, in rounds over the calibration month (thesis
+% Section "Energy-Aware Recursive Offloading", the Timetable item, and Section
+% "Adding Drift to the Traffic"): the loop on the left, the two reasons behind
+% it as tab cards on the right, in the style of the strategy cards.
+\begin{tikzpicture}[
+    stepbox/.style={draw=InfBlack, line width=0.9pt, rounded corners=3pt, align=center,
+                 font=\small, minimum width=3.0cm, minimum height=1.05cm, fill=white},
+    flow/.style={-{Stealth[length=2mm]}, thick},
+    tag/.style={font=\scriptsize, text=InfGray},
+    card/.style={draw=#1, line width=1pt, rounded corners=4pt, minimum width=5.9cm,
+                 minimum height=2.05cm, fill=white, inner sep=0pt}
+  ]
+  \node[stepbox, draw=InfRed, text=InfRed] (start) at (0,1.5)
+    {every hour at $r_{\text{busy}}$,\\ the lowest rate};
+  \node[stepbox] (replay) at (0,0) {replay the calibration\\ month with the table};
+  \node[stepbox] (record) at (4.25,0) {record the OLT's report\\ in each hour};
+  \node[stepbox] (next) at (4.25,-1.5) {next table:\\ those reports};
+  \node[stepbox, draw=InfRed, fill=InfRed, text=white, font=\small\bfseries] (done)
+    at (4.25,-2.95) {the timetable};
+  \draw[flow] (start) -- (replay);
+  \draw[flow] (replay) -- (record);
+  \draw[flow] (record) -- (next);
+  \draw[flow] (next.west) -| (replay.south)
+    node[tag, pos=0.25, above] {changed $\geq$ 1\%};
+  \draw[flow] (next) -- (done) node[tag, midway, left] {$<$ 1\% or 12 rounds};
+  % #1 y, #2 title, #3 text, #4 color
+  \newcommand{\reasoncard}[4]{%
+    \node[card=#4] (c) at (9.3, #1) {};
+    \fill[#4, rounded corners=4pt] ([xshift=0.35cm]c.north west)
+      -- (c.north west) -- (c.south west) -- ([xshift=0.35cm]c.south west) -- cycle;
+    \fill[#4] ([xshift=0.2cm]c.north west) rectangle ([xshift=0.35cm]c.south west);
+    \node[anchor=north west, font=\normalsize\bfseries] at ([xshift=0.6cm, yshift=-0.15cm]c.north west) {#2};
+    \node[anchor=north west, font=\small, align=left] at ([xshift=0.6cm, yshift=-0.65cm]c.north west) {#3};
+  }
+  \reasoncard{0.55}{Why start cheap}{a table saying ``expensive'' sends\\
+    the OLT nothing, and an idle OLT\\ is expensive: it fulfills itself}{InfRed}
+  \reasoncard{-1.75}{Not the test month}{the calibration month drifts too:\\
+    the table learns each hour's\\ average, not the test's peaks}{InfBlack}
+\end{tikzpicture}

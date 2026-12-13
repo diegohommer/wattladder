@@ -1,0 +1,23 @@
+% How the OLT's GPU was measured (thesis Section "Measuring the OLT"), as one
+% card with a red header, beside the sweep table on the slide. The card takes
+% the height of its list.
+\begin{tikzpicture}
+  \node[draw=InfRed, line width=1pt, rounded corners=4pt, fill=white, inner xsep=8pt,
+        inner ysep=6pt, font=\small] (c) {%
+    \begin{minipage}{6.0cm}
+      \vspace{0.62cm}
+      \newcommand{\point}[1]{\par\noindent\hangindent=1em\hangafter=1
+        \makebox[1em][l]{\color{InfRed}$\blacktriangleright$}#1\par\smallskip}
+      \point{NVML's running energy total, before and after each run, not
+        sampled power}
+      \point{batches of 1 to 64 prompts, 300 tokens each, so a batch keeps
+        its size (mean answer: 251)}
+      \point{prefill alone: the batch generating 1 token}
+      \point{median of 5 runs after a warm-up}
+      \point{at rest, model loaded: 32.1~W}\vspace{-\smallskipamount}
+    \end{minipage}};
+  \fill[InfRed, rounded corners=4pt] ([yshift=-0.6cm]c.north west)
+    -- (c.north west) -- (c.north east) -- ([yshift=-0.6cm]c.north east) -- cycle;
+  \fill[InfRed] ([yshift=-0.6cm]c.north west) rectangle ([yshift=-0.3cm]c.north east);
+  \node[text=white, font=\normalsize\bfseries] at ([yshift=-0.3cm]c.north) {How we measured};
+\end{tikzpicture}

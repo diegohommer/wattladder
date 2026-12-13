@@ -16,7 +16,7 @@
 \usepackage{booktabs}
 \usepackage{tikz}
 \usepackage{fontawesome5}
-\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\usetikzlibrary{positioning,arrows.meta,calc}
 
 \usetheme{Inf}
 
@@ -932,23 +932,41 @@
 \appendix
 \section{Backup Slides}
 
-\begin{frame}[label=backup-index]
-  \frametitle{Backup Slides}
-  % Every backup slide by theme; each entry links to its slide, and every
-  % backup slide links back here from its bottom-left corner
+\begin{frame}
+  \frametitle{Why Not Always Use the OLT?}
+  % The fixed rules against WattLadder as the households grow (thesis
+  % Section "Energy at the Same Accuracy"); red marks each row's lowest
   \centering
-  \input{figures/backup_index}\unskip
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{8pt}
+  \begin{tabular}{rccccc}
+    \toprule
+    & \multicolumn{2}{c}{Confidence alone} & & \multicolumn{2}{c}{\color{InfRed}\bfseries WattLadder} \\
+    \cmidrule(lr){2-3}\cmidrule(l){5-6}
+    Households & with the ONU & without & OLT alone & timetable & broadcast \\
+    \midrule
+    1,000  & 539 & 539 & 748 & {\color{InfRed}\bfseries 539} & {\color{InfRed}\bfseries 539} \\
+    10,000 & 322 & 260 & 257 & {\color{InfRed}\bfseries 183} & 224 \\
+    20,000 & 239 & 168 & 147 & {\color{InfRed}\bfseries 115} & 128 \\
+    \bottomrule
+  \end{tabular}
+  \source{J per query; the OLT alone at its 91.7\% accuracy, the others at 80\%
+    (the timetable at 85\% at 20,000)}
+  \takeaway{Sending every query to the OLT pays only once it batches,\\ and it
+    carries 60\% more traffic.}
+  \note{Fala: Mandar tudo pra OLT só compensa quando ela faz batching. Com mil
+    casas, a OLT quase sempre está ociosa, e mandar tudo pra ela custa 748
+    joules, 39\% a mais que a decisão por confiança; com 20 mil casas, ela
+    está sempre ocupada, e custa 147, 38\% a menos. Então nenhuma das duas
+    regras fixas é a melhor sempre: o WattLadder acompanha a melhor delas
+    quando a OLT está ociosa e gasta menos que as duas quando ela faz
+    batching. E a OLT sozinha ainda carrega 60\% mais tráfego. A coluna do
+    meio responde se a economia vem só de pular a ONU: a decisão por
+    confiança indo direto do celular pra OLT gasta 260 joules com 10 mil
+    casas, e o WattLadder ainda gasta 30\% menos com o timetable.}
 \end{frame}
 
-% From here on, every frame carries a link back to the index
-\addtobeamertemplate{background}{}{%
-  \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=south west, inner sep=2pt, font=\scriptsize]
-      at ($(current page.south west)+(0.25cm,0.12cm)$)
-      {\hyperlink{backup-index}{\color{InfGray}$\blacktriangleleft$~backup index}};
-  \end{tikzpicture}}
-
-\begin{frame}[label=bk-decision]
+\begin{frame}
   \frametitle{The Decision, Step by Step}
   % Algorithm 4.1 of the thesis at tier i < J, with the margin delta; red
   % marks what WattLadder adds to escalation by confidence alone
@@ -979,7 +997,7 @@
     daquele momento. O que está em vermelho é o que o WattLadder acrescenta.}
 \end{frame}
 
-\begin{frame}[label=bk-example]
+\begin{frame}
   \frametitle{One Query, Busy vs.\ Idle OLT}
   % The thesis's worked example (Table "Algorithm 4.1 on one query"), with
   % round, hypothetical energies; the ONU's cost is computed first
@@ -1007,43 +1025,7 @@
     por confiança.}
 \end{frame}
 
-\begin{frame}[label=bk-fixed]
-  \frametitle{Fixed Rules vs.\ WattLadder}
-  % The fixed rules against WattLadder as the households grow (thesis
-  % Section "Energy at the Same Accuracy"): confidence alone, the same rule
-  % without the ONU, every query to the OLT; red marks each row's lowest. Data:
-  % the frontiers of implementation/results/study/study_main_seed{7,8,9}.json
-  \centering
-  \renewcommand{\arraystretch}{1.25}
-  \setlength{\tabcolsep}{8pt}
-  \begin{tabular}{rccccc}
-    \toprule
-    & \multicolumn{2}{c}{Confidence alone} & & \multicolumn{2}{c}{\color{InfRed}\bfseries WattLadder} \\
-    \cmidrule(lr){2-3}\cmidrule(l){5-6}
-    Households & with the ONU & without & OLT alone & timetable & broadcast \\
-    \midrule
-    1,000  & 539 & 539 & 748 & {\color{InfRed}\bfseries 539} & {\color{InfRed}\bfseries 539} \\
-    10,000 & 322 & 260 & 257 & {\color{InfRed}\bfseries 183} & 224 \\
-    20,000 & 239 & 168 & 147 & {\color{InfRed}\bfseries 115} & 128 \\
-    \bottomrule
-  \end{tabular}
-  \source{J per query at 80\% accuracy (the timetable at 85\% at 20,000, the OLT
-    alone at its 91.7\%); the OLT alone carries 60\% more traffic}
-  \takeaway{No fixed rule wins at every size: WattLadder matches the best\\ while
-    the OLT idles and beats them all once it batches.}
-  \note{Fala: Aqui estão as regras fixas contra o WattLadder, sempre em 80\% de
-    acurácia. Mandar tudo pra OLT só compensa quando ela faz batching: com mil
-    casas custa 748 joules, 39\% a mais que a decisão por confiança; com 20 mil,
-    custa 147, 38\% a menos. E pular sempre a ONU, que é a decisão por confiança
-    indo direto do celular pra OLT, também não explica a economia: com 10 mil
-    casas ela gasta 260 joules, e o WattLadder ainda gasta 30\% menos com o
-    timetable e 14\% menos com o broadcast. Ou seja, nenhuma regra fixa ganha
-    sempre: o WattLadder acompanha a melhor delas quando a OLT está ociosa e
-    ganha de todas quando ela faz batching. E mandar tudo pra OLT ainda carrega
-    60\% mais tráfego.}
-\end{frame}
-
-\begin{frame}[label=bk-energy]
+\begin{frame}
   \frametitle{Energy per Query at Each Tier}
   % Thesis Table "Energy of the three tiers at the system boundary"
   \centering
@@ -1061,210 +1043,22 @@
     \bottomrule
   \end{tabular}
   \source{A query of the mean GSM8K lengths. Marginal: above idle, what the study
-    charges. The OLT's range runs from a batch of 64 to a lone query.\\
+    charges. The OLT's range runs from a batch of 64 to a lone query. $\times$2.44:
+    the server spends 1.59 times its GPU (Elsworth et al., 2025), times an
+    average PUE of 1.54.\\
     Cai et al., 2026; Renney et al., 2026; Tummalapalli et al., 2026}
   \note{Fala: Aqui estão as energias de cada camada para uma pergunta de
     tamanho médio, de duas formas: contando tudo, que é a contabilidade média,
     e contando só o que passa do ocioso, que é a marginal, usada nos
     resultados. O celular gasta 15,7 joules; a ONU, 246 contando tudo e 92
     acima do ocioso; e a OLT vai de 33 a 1.520 joules contando tudo, e de 18 a
-    840 acima do ocioso, conforme o tamanho do lote.}
+    840 acima do ocioso, conforme o tamanho do lote. O 2,44 vem de duas
+    fontes: na medição do Google, o servidor gasta 1,59 vez o que os
+    aceleradores gastam, e no lugar do PUE do Google usamos o PUE médio da
+    indústria, 1,54. Um fator maior só joga contra o WattLadder.}
 \end{frame}
 
-\begin{frame}[label=bk-factor]
-  \frametitle{Where $\times$2.44 Comes From}
-  % The OLT's conversion from its GPU card to the whole system (thesis Section
-  % "Cost per Query at the OLT"), with the sensitivity runs' range
-  \centering
-  \input{figures/backup_factor}\unskip
-  \source{Shares of a prompt's energy: Elsworth et al., 2025; average PUE:
-    Uptime Institute, 2025}
-  \note{Fala: O 2,44 vem de duas fontes. Na medição do Google, os aceleradores
-    são 58\% da energia de um prompt, CPU e memória 24\% e as máquinas reserva
-    10\%; então o servidor gasta 1,59 vez o que a GPU gasta. No lugar do PUE do
-    Google, que é de hiperescala, usamos o PUE médio da indústria, 1,54, e 1,59
-    vezes 1,54 dá 2,44. E repare que um fator maior só joga contra o WattLadder,
-    porque ele gasta mais na OLT: só com a placa, a economia é de 59\%, e com um
-    fator de 3,35 ainda é de 32\%.}
-\end{frame}
-
-\begin{frame}[label=bk-measuring]
-  \frametitle{Measuring the OLT}
-  % How the OLT's GPU was measured, and the sweep it produced (thesis Section
-  % "Measuring the OLT" and its table of static batches, generated tokens only)
-  \begin{panelrow}
-    \panel[c]{\input{figures/backup_olt_method}}{}{}
-    \panel[c]{{\small\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{6pt}%
-      \begin{tabular}{rrrrr}
-        \toprule
-        & & & \multicolumn{2}{c}{J per generated token} \\
-        \cmidrule(l){4-5}
-        Batch & Power (W) & Tokens/s & Total & {\color{InfRed}\bfseries Above idle} \\
-        \midrule
-        1  & 71.9 & 29.1    & 2.464 & {\color{InfRed}1.365} \\
-        2  & 71.6 & 58.0    & 1.228 & {\color{InfRed}0.677} \\
-        4  & 71.8 & 115.3   & 0.618 & {\color{InfRed}0.342} \\
-        8  & 72.0 & 227.0   & 0.313 & {\color{InfRed}0.174} \\
-        16 & 72.1 & 438.0   & 0.160 & {\color{InfRed}0.089} \\
-        32 & 71.8 & 811.4   & 0.084 & {\color{InfRed}0.046} \\
-        64 & 72.0 & 1,394.2 & 0.047 & {\color{InfRed}0.026} \\
-        \bottomrule
-      \end{tabular}}}{}{}
-  \end{panelrow}
-  \source{One NVIDIA L4 held at its 72~W cap, Qwen2.5-7B in 8-bit, vLLM 0.21.0; a
-    prompt token falls only from 0.033 to 0.014~J}
-  \note{Fala: Medimos a OLT numa L4 alugada na nuvem, lendo o total de energia
-    que o NVML acumula, antes e depois de cada execução; não é a potência
-    amostrada, que é o que tem problema em outras GPUs. Cada lote, de 1 a 64
-    perguntas, gera exatamente 300 tokens, pra que o lote não encolha durante a
-    execução, e 300 é perto da resposta média da OLT, 251. O prefill a gente
-    mede gerando um token só, e cada ponto é a mediana de cinco execuções.
-    Repare na tabela: a potência fica sempre em 72 watts, o limite da placa,
-    enquanto os tokens por segundo crescem 48 vezes; por isso um token gerado sai
-    de 2,46 joules sozinho pra 0,047 num lote de 64.}
-\end{frame}
-
-\begin{frame}[label=bk-validation]
-  \frametitle{Batching Validation}
-  \centering
-  \includegraphics[width=0.92\textwidth]{batching_validation}
-  \source{(a) energy per generated token on one L4, static and continuous
-    batching; (b) energy the simulator predicts against what the GPU measured}
-  \note{Fala: O simulador não roda modelo nenhum: ele cobra a energia de um
-    lote estático do mesmo tamanho. Pra validar isso, rodamos batching
-    contínuo de verdade na L4. Com um número fixo de requisições, a energia
-    por token ficou a menos de 2,9\% da do lote estático, e, com chegadas
-    aleatórias, o simulador previu a energia da GPU com erro menor que 3\%.}
-\end{frame}
-
-\begin{frame}[label=bk-sensitivity]
-  \frametitle{Sensitivity}
-  % Every sensitivity run at 10,000 households (thesis Section "Sensitivity"),
-  % redrawn in the deck's colors
-  \centering
-  \input{figures/backup_sensitivity}\unskip
-  \takeaway{WattLadder saves energy in every run, and a costlier OLT\\ only
-    lowers the saving: $\times$2.44 is on the safe side.}
-  \note{Fala: O resultado depende de algumas suposições, então repetimos as
-    execuções mudando uma de cada vez, e o WattLadder economiza em todos os
-    casos, entre 22 e 59\%. Quanto mais cara a OLT, menor a economia, porque o
-    WattLadder gasta mais energia na OLT; então o nosso 2,44 é conservador:
-    contando só a placa, a economia sobe pra 59\% com o timetable, e com um
-    servidor que gasta tanto quanto a placa ainda é de 32\%. Reduzir pela metade
-    a energia da ONU baixa a economia pra 37 e 22\%, porque aí a decisão por
-    confiança desperdiça menos na ONU. E com drift forte o broadcast passa o
-    timetable.}
-\end{frame}
-
-\begin{frame}[label=bk-broadcast]
-  \frametitle{The Broadcast in Practice}
-  % How the OLT's report would travel on a G-PON (thesis Sections "Passive
-  % Optical Networks" and "Energy-Aware Recursive Offloading"), against polling
-  % and against the piggyback of Section "The Timetable and the Broadcast"
-  \centering
-  \input{figures/backup_broadcast_cards}\unskip
-  \source{Effenberger et al., 2007; 20,000 households need 157 ports; own answers
-    only: the piggyback, at 10,000 and 20,000 households}
-  \note{Fala: Na prática, o unicast de descida da G-PON é criptografado por ONU,
-    mas existe GEM port de multicast, que é o que o IPTV usa, e que chega em
-    todas as ONUs da porta. O relatório da OLT é um número só, sem nada
-    sensível, então pode ir por aí: uma mensagem por porta a cada 10 segundos.
-    Se cada ONU perguntasse, com 20 mil casas seriam 2 mil requisições por
-    segundo, cada uma esperando o seu slot de subida no TDMA. E a frequência
-    importa: se a casa só ouve o custo nas respostas das próprias perguntas, ela
-    gasta de 10 a 16\% a mais que com o broadcast. O que ainda não existe é o
-    software pra repassar isso da ONU pros aparelhos da casa.}
-\end{frame}
-
-\begin{frame}[label=bk-burden]
-  \frametitle{Communication Burden}
-  \centering
-  \includegraphics[width=0.92\textwidth]{bandwidth}
-  \source{Burden against accuracy (a), and change in energy and burden against
-    confidence alone (b), 10,000 households; the measure of Wu et al., 2025}
-  \note{Fala: A carga de comunicação é a medida do RecServe: os bytes da
-    pergunta e da resposta, contados nas duas pontas de cada salto que a
-    pergunta sobe. Com 10 mil casas, a decisão por confiança dá 10,8 megabytes
-    por mil perguntas, o WattLadder 11,8, ou seja, 9\% a mais, e mandar tudo
-    pra OLT, 17,4, 60\% a mais.}
-\end{frame}
-
-\begin{frame}[label=bk-timetable]
-  \frametitle{Learning the Timetable}
-  % The timetable's rounds over the calibration month (thesis Section
-  % "Energy-Aware Recursive Offloading", the Timetable item)
-  \centering
-  \input{figures/backup_timetable_loop}\unskip
-  \source{One rate per hour for weekdays and weekends, learned on a calibration
-    month of 28 days before each test month}
-  \note{Fala: O timetable é aprendido em rodadas, porque o custo da OLT depende
-    da própria tabela: se a tabela diz que a OLT é cara, ninguém manda pergunta
-    pra ela, e ela fica cara de verdade. Então a primeira tabela coloca toda
-    hora no r busy, o menor custo que a OLT pode informar; a gente repete o mês
-    de calibração com essa tabela, registra o que a OLT informou em cada hora, e
-    isso vira a próxima tabela, até mudar menos de 1\%, ou 12 rodadas. E o mês
-    de calibração também tem drift, com variações aleatórias próprias, então a
-    tabela aprende a média de cada hora, não os picos do mês de teste.}
-\end{frame}
-
-\begin{frame}[label=bk-why-timetable]
-  \frametitle{Why the Timetable Saves More}
-  % Accuracy and energy against beta (thesis Figure "Accuracy and energy per
-  % query against beta"), redrawn in the deck's colors
-  \centering
-  \input{figures/backup_beta}\unskip
-  \takeaway{Two states sustain themselves: an idle, expensive OLT\\ and a busy,
-    cheap one.}
-  \note{Fala: Esse gráfico mostra o porquê, com o beta variando. Com beta baixo,
-    pouca coisa sobe, a OLT fica ociosa, e o broadcast informa um custo alto;
-    ninguém manda pergunta pra ela, e de 0,1 a 0,3 o broadcast faz exatamente o
-    que a decisão por confiança faz, que é a faixa sombreada. O timetable começa
-    da OLT ocupada e mantém ela ocupada, com lotes de umas quatro perguntas. São
-    dois estados que se sustentam: ociosa e cara, ou ocupada e barata. Por isso
-    o timetable chega aos 80\% com beta de uns 0,2, e o broadcast precisa de uns
-    0,5, que são as bolinhas.}
-\end{frame}
-
-\begin{frame}[label=bk-targets]
-  \frametitle{Other Accuracy Targets}
-  % The saving at accuracy targets other than 80%, at 10,000 households, no
-  % drift, read from the same frontiers as the main results
-  \begin{panelrow}
-    \panel{\input{figures/backup_targets}}{energy saved over confidence alone,\\
-      10,000 households}{}
-    \stat{87.3\%}{the most confidence alone reaches,\\ at $\beta = 0.9$; the OLT
-      alone: 91.7\%}{}
-  \end{panelrow}
-  \source{80\% sits between the ONU (69\%) and the OLT (92\%), so some queries must
-    reach the OLT}
-  \note{Fala: Os resultados são lidos em 80\% porque fica entre a ONU, com 69\%,
-    e a OLT, com 92\%; então parte das perguntas precisa chegar na OLT. Mas a
-    economia não depende desse ponto: com o timetable, ela fica entre 40 e 44\%
-    de 70 a 85\%. O broadcast economiza menos nos alvos baixos, porque com beta
-    baixo a OLT fica ociosa e ele faz o mesmo que a decisão por confiança. E 90\%
-    a decisão por confiança nem alcança: o máximo dela é 87\%, em beta 0,9,
-    enquanto o WattLadder chega lá gastando quase o mesmo que a OLT sozinha.}
-\end{frame}
-
-\begin{frame}[label=bk-confidence]
-  \frametitle{How Good Is the Confidence?}
-  % How well each tier's confidence separates right from wrong answers, from
-  % the recorded answers the simulator replays
-  \centering
-  \input{figures/backup_confidence}\unskip
-  \source{Share correct among the answers the quantile test accepts and escalates at
-    $\beta = 0.5$, over each tier's 1,319 recorded GSM8K answers}
-  \takeaway{A moderate signal, the same for every policy: WattLadder\\ needs only
-    the chance that a tier escalates.}
-  \note{Fala: A confiança é um sinal moderado. Com beta 0,5, as respostas que o
-    celular aceita acertam 59\%, contra 36\% das que ele sobe; na OLT, 96 contra
-    87. A AUROC fica entre 0,66 e 0,74, ou seja, bem melhor que o acaso, mas
-    longe do perfeito. Dois pontos: todas as políticas usam esse mesmo teste,
-    então a comparação é justa; e o WattLadder só precisa da chance de uma
-    camada subir, então um teste melhor entraria no lugar.}
-\end{frame}
-
-\begin{frame}[label=bk-simulator]
+\begin{frame}
   \frametitle{The Simulator}
   % The thesis's module diagram, for questions on how the simulator works; the
   % next backup shows how its batching was validated against the GPU
@@ -1286,7 +1080,85 @@
     os bytes.}
 \end{frame}
 
-\begin{frame}[label=bk-drift]
+\begin{frame}
+  \frametitle{Batching Validation}
+  \centering
+  \includegraphics[width=0.92\textwidth]{batching_validation}
+  \source{(a) energy per generated token on one L4, static and continuous
+    batching; (b) energy the simulator predicts against what the GPU measured}
+  \note{Fala: O simulador não roda modelo nenhum: ele cobra a energia de um
+    lote estático do mesmo tamanho. Pra validar isso, rodamos batching
+    contínuo de verdade na L4. Com um número fixo de requisições, a energia
+    por token ficou a menos de 2,9\% da do lote estático, e, com chegadas
+    aleatórias, o simulador previu a energia da GPU com erro menor que 3\%.}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Sensitivity}
+  % The thesis's figure, as the committee may ask about the OLT's factor
+  \centering
+  \includegraphics[height=0.72\textheight]{sensitivity}
+  \source{Energy saved over confidence alone at 80\% accuracy, 10,000 households}
+  \note{Fala: O resultado depende de algumas suposições, então repetimos as
+    execuções mudando uma de cada vez, e o WattLadder economiza em todos os
+    casos. Quanto mais cara a OLT, menor a economia: contando só a placa, a
+    economia é de 59\% com o timetable, e com um servidor que gasta tanto
+    quanto a placa ainda é de 32\%. Reduzir pela metade a energia da ONU baixa
+    a economia para 37 e 22\%, porque aí a decisão por confiança desperdiça
+    menos na ONU.}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Other Accuracy Targets}
+  % The saving at accuracy targets other than 80%, 10,000 households, no
+  % drift, mean of three seeds, read from the frontiers of
+  % implementation/results/study/study_main_seed{7,8,9}.json; red marks each
+  % row's lowest
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{9pt}
+  \begin{tabular}{rccc}
+    \toprule
+    & & \multicolumn{2}{c}{\color{InfRed}\bfseries WattLadder} \\
+    \cmidrule(l){3-4}
+    Accuracy & Confidence alone & timetable & broadcast \\
+    \midrule
+    70\% & 248 & {\color{InfRed}\bfseries 138} ($-$44\%) & 207 ($-$17\%) \\
+    75\% & 287 & {\color{InfRed}\bfseries 159} ($-$44\%) & 215 ($-$25\%) \\
+    80\% & 322 & {\color{InfRed}\bfseries 183} ($-$43\%) & 224 ($-$30\%) \\
+    85\% & 359 & {\color{InfRed}\bfseries 215} ($-$40\%) & 234 ($-$35\%) \\
+    \bottomrule
+  \end{tabular}
+  \source{J per query, 10,000 households; confidence alone never reaches 90\%: at
+    most 87.3\%, at $\beta = 0.9$}
+  \takeaway{The saving does not hinge on 80\%: the timetable saves\\ 40 to 44\%
+    from 70 to 85\%.}
+  \note{Fala: Os resultados são lidos em 80\% porque fica entre a ONU, com
+    69\%, e a OLT, com 92\%; então parte das perguntas precisa chegar na OLT.
+    Mas a economia não depende desse ponto: com o timetable, ela fica entre 40
+    e 44\% de 70 a 85\%. O broadcast economiza menos nos alvos baixos, porque
+    com beta baixo a OLT fica ociosa e ele faz o mesmo que a decisão por
+    confiança. E 90\% a decisão por confiança nem alcança: o máximo dela é
+    87\%, em beta 0,9.}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Why the Timetable Saves More}
+  \centering
+  \includegraphics[width=0.92\textwidth]{beta_knob}
+  \source{Accuracy (a) and energy per query (b) against $\beta$, 10,000
+    households: an idle OLT stays idle under the broadcast at low $\beta$}
+  \note{Fala: Esse gráfico mostra o porquê, com o beta variando. Com beta
+    baixo, pouca coisa sobe, a OLT fica ociosa, e o broadcast informa um custo
+    alto; ninguém manda pergunta pra ela, e de 0,1 a 0,3 o broadcast faz
+    exatamente o que a decisão por confiança faz. O timetable começa da OLT
+    ocupada e mantém ela ocupada, com lotes de umas quatro perguntas. São dois
+    estados que se sustentam: ociosa e cara, ou ocupada e barata. Por isso o
+    timetable chega aos 80\% com beta de uns 0,2, e o broadcast precisa de uns
+    0,5.}
+\end{frame}
+
+\begin{frame}
   \frametitle{The Drift Model}
   % Thesis Section "Adding Drift to the Traffic": the busyness factor and the
   % two scenarios fitted to BurstGPT
@@ -1318,7 +1190,7 @@
     propósito.}
 \end{frame}
 
-\begin{frame}[label=bk-traffic]
+\begin{frame}
   \frametitle{Traffic Profiles}
   \centering
   \includegraphics[width=0.92\textwidth]{traffic_profiles}
@@ -1330,7 +1202,52 @@
     o BurstGPT segue o horário comercial, e por isso ele só entra no drift.}
 \end{frame}
 
-\begin{frame}[label=bk-kwh]
+\begin{frame}
+  \frametitle{Communication Burden}
+  \centering
+  \includegraphics[width=0.92\textwidth]{bandwidth}
+  \source{Burden against accuracy (a), and change in energy and burden against
+    confidence alone (b), 10,000 households; the measure of Wu et al., 2025}
+  \note{Fala: A carga de comunicação é a medida do RecServe: os bytes da
+    pergunta e da resposta, contados nas duas pontas de cada salto que a
+    pergunta sobe. Com 10 mil casas, a decisão por confiança dá 10,8 megabytes
+    por mil perguntas, o WattLadder 11,8, ou seja, 9\% a mais, e mandar tudo
+    pra OLT, 17,4, 60\% a mais.}
+\end{frame}
+
+\begin{frame}
+  \frametitle{The Broadcast in Practice}
+  % How the OLT's report would travel on a G-PON (thesis Sections "Passive
+  % Optical Networks" and "Energy-Aware Recursive Offloading"), against polling
+  % and against the piggyback of Section "The Timetable and the Broadcast"
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{9pt}
+  \begin{tabular}{ll}
+    \toprule
+    How a home learns $r_J$ & Cost \\
+    \midrule
+    {\color{InfRed}\bfseries Broadcast}, on a multicast GEM port & one message per port every 10 s \\
+    Each ONU asks the OLT & 2,000 requests/s at 20,000 households \\
+    Only on its own answers & 10 to 16\% more energy \\
+    \bottomrule
+  \end{tabular}
+  \source{Effenberger et al., 2007; 20,000 households need 157 ports; own answers
+    only: the piggyback, at 10,000 and 20,000 households}
+  \takeaway{What does not exist yet is the software that relays\\ the report
+    from the ONU to the devices in the home.}
+  \note{Fala: Na prática, o unicast de descida da G-PON é criptografado por
+    ONU, mas existe GEM port de multicast, que é o que o IPTV usa, e que chega
+    em todas as ONUs da porta. O relatório da OLT é um número só, sem nada
+    sensível, então pode ir por aí: uma mensagem por porta a cada 10 segundos.
+    Se cada ONU perguntasse, com 20 mil casas seriam 2 mil requisições por
+    segundo, cada uma esperando o seu slot de subida no TDMA. E a frequência
+    importa: se a casa só ouve o custo nas respostas das próprias perguntas,
+    ela gasta de 10 a 16\% a mais que com o broadcast. O que ainda não existe é
+    o software pra repassar isso da ONU pros aparelhos da casa.}
+\end{frame}
+
+\begin{frame}
   \frametitle{Savings in kWh}
   \centering
   \input{figures/savings_cards}\unskip

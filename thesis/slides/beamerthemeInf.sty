@@ -32,6 +32,7 @@
 \mode<presentation>
 
 \usepackage{pgf}
+\usepackage{tikz}
 \usepackage{color}
 \usepackage[overload]{textcase}
 \usepackage{ifthen}
@@ -205,7 +206,11 @@
                 {\pgfbox[left,bottom]
                     {%
                         \begin{minipage}[t][39.75pt][b]{\InfOutterTitleWidth}%
-                            \linespread{1.1}\raggedright\tiny\bfseries\MakeTextUppercase{\beamer@shorttitle}
+                            \ifx\InfStages\@empty
+                                \linespread{1.1}\raggedright\tiny\bfseries\MakeTextUppercase{\beamer@shorttitle}
+                            \else
+                                \InfTracker
+                            \fi
                         \end{minipage}
                     }
                 }
@@ -410,3 +415,53 @@
 
 \mode
 <all>
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%           Progress Tracker            %%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% A row of dots in the header's right corner, one per stage of a section, the
+% current stage marked. \InfSetStages{A,B,C} after a \section turns it on,
+% \stage{n} before a frame sets its stage, \InfClearStages turns it off and
+% brings back the short title.
+\def\InfStages{}
+\newcounter{InfStage}
+\newcommand{\InfSetStages}[1]{\def\InfStages{#1}\setcounter{InfStage}{1}}
+\newcommand{\InfClearStages}{\def\InfStages{}}
+\newcommand{\stage}[1]{\setcounter{InfStage}{#1}}
+
+\newcommand{\InfStageSpacing}{38}% pt between two dots
+\newcommand{\InfStageRightInset}{22}% pt from the last dot to the corner's right end
+\newcommand{\InfStageLabelFont}{\fontsize{5}{6}\selectfont\bfseries}
+
+\newcommand{\InfTracker}{%
+    \begin{tikzpicture}[x=1pt, y=1pt, baseline=0pt]
+        \foreach \stageName [count=\stageIndex] in \InfStages {\xdef\InfStageCount{\stageIndex}}
+        \pgfmathsetmacro{\InfTrackerLength}{\InfStageSpacing*(\InfStageCount-1)}
+        \pgfmathsetmacro{\InfTrackerReached}{\InfStageSpacing*(\value{InfStage}-1)}
+        % The box spans the whole corner, so the row, right-aligned, may reach
+        % left of the red line into the black header
+        \useasboundingbox (0,-2) rectangle (\InfOutterTitleWidth,10);
+        \begin{scope}[xshift=\InfOutterTitleWidth-\InfStageRightInset pt-\InfTrackerLength pt]
+            \draw[InfGray, line width=0.8pt] (0,7) -- (\InfTrackerLength,7);
+            \draw[InfRed, line width=0.8pt] (0,7) -- (\InfTrackerReached,7);
+            \foreach \stageName [count=\stageIndex] in \InfStages {
+                \pgfmathsetmacro{\stageX}{\InfStageSpacing*(\stageIndex-1)}
+                \ifnum\stageIndex<\value{InfStage}
+                    % a stage already covered
+                    \fill[InfRed] (\stageX,7) circle (1.8pt);
+                    \node[font=\InfStageLabelFont, text=InfLightGray, anchor=base] at (\stageX,-1) {\MakeTextUppercase{\stageName}};
+                \else\ifnum\stageIndex=\value{InfStage}
+                    % the current stage
+                    \fill[InfRed] (\stageX,7) circle (3pt);
+                    \fill[InfWhite] (\stageX,7) circle (1.2pt);
+                    \node[font=\InfStageLabelFont, text=InfWhite, anchor=base] at (\stageX,-1) {\MakeTextUppercase{\stageName}};
+                \else
+                    % a stage still ahead
+                    \fill[InfGray] (\stageX,7) circle (1.8pt);
+                    \node[font=\InfStageLabelFont, text=InfGray, anchor=base] at (\stageX,-1) {\MakeTextUppercase{\stageName}};
+                \fi\fi
+            }
+        \end{scope}
+    \end{tikzpicture}%
+}

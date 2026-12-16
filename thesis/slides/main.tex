@@ -407,9 +407,11 @@
 
 %------------------------------------------------------------------------------
 \section{Methodology}
+\InfSetStages{Setting,Decision,Energy,Evaluation}
 % About 6 minutes: overview level, formulas by purpose, no derivations
 %------------------------------------------------------------------------------
 
+\stage{1}
 \begin{frame}
   \frametitle{Case Study}
   % One card per tier, the accuracy as the headline number, and the task in a
@@ -442,6 +444,7 @@
     depende do número de camadas, então a nuvem seria só mais um nível.}
 \end{frame}
 
+\stage{2}
 \begin{frame}
   \frametitle{The Confidence Test}
   \centering
@@ -462,6 +465,7 @@
     subir, então outro teste poderia entrar no lugar.}
 \end{frame}
 
+\stage{2}
 \begin{frame}
   \frametitle{Expected Energy}
   % The two quantities WattLadder's decision rests on, by their purpose (no
@@ -515,6 +519,7 @@
     token vêm do modelo de energia, que eu mostro daqui a pouco.}
 \end{frame}
 
+\stage{2}
 \begin{frame}
   \frametitle{WattLadder}
   % The decision alone, large: the flowchart carries the comparisons each test
@@ -547,6 +552,7 @@
     existia.}
 \end{frame}
 
+\stage{3}
 \begin{frame}[label=energymodel]
   \frametitle{Energy Model}
   % Where the rates of E_j come from: each source at one boundary on the left,
@@ -602,6 +608,7 @@
     OLT precisa de uma maneira de informar ele pra rede.}
 \end{frame}
 
+\stage{3}
 \begin{frame}
   \frametitle{Learning the OLT's Cost}
   % The report the OLT computes, then the two ways it reaches the tiers below:
@@ -640,6 +647,7 @@
     últimos 5 minutos, e uma única mensagem por porta chega em todas as ONUs.}
 \end{frame}
 
+\stage{4}
 \begin{frame}
   \frametitle{Simulation and Evaluation}
   % The traffic each run replays on the left, and on the right how policies
@@ -687,9 +695,11 @@
 
 %------------------------------------------------------------------------------
 \section{Results}
+\InfSetStages{Saving,Timetable,Latency,Limits}
 % About 7 minutes: the largest share of the talk
 %------------------------------------------------------------------------------
 
+\stage{1}
 \begin{frame}
   \frametitle{Energy at the Same Accuracy}
   % The headline number beside the households sweep it comes from
@@ -721,6 +731,7 @@
     essa economia?}
 \end{frame}
 
+\stage{1}
 \begin{frame}
   \frametitle{Where the Saving Comes From}
   % The split by tier, and what changes at each tier
@@ -756,6 +767,7 @@
     melhor o batching em cima.}
 \end{frame}
 
+\stage{2}
 \begin{frame}
   \frametitle{Timetable vs.\ Broadcast}
   % Energy under each drift scenario, and when each strategy wins
@@ -787,6 +799,7 @@
     treinamento.}
 \end{frame}
 
+\stage{3}
 \begin{frame}
   \frametitle{Latency and Traffic}
   % The wait against the households, and the margin delta's trade-off
@@ -823,6 +836,7 @@
     acurácia e o delta pelo equilíbrio entre energia e tráfego.}
 \end{frame}
 
+\stage{4}
 \begin{frame}
   \frametitle{Limitations}
   % One card per limitation, in the thesis's order
@@ -850,6 +864,7 @@
 
 %------------------------------------------------------------------------------
 \section{Conclusion}
+\InfClearStages
 % About 2 minutes
 %------------------------------------------------------------------------------
 

@@ -407,44 +407,11 @@
 
 %------------------------------------------------------------------------------
 \section{Methodology}
-\InfSetStages{Setting,Decision,Energy,Evaluation}
+\InfSetStages{Decision,Case Study,Energy,Evaluation}
 % About 6 minutes: overview level, formulas by purpose, no derivations
 %------------------------------------------------------------------------------
 
 \stage{1}
-\begin{frame}
-  \frametitle{Case Study}
-  % One card per tier, the accuracy as the headline number, and the task in a
-  % band below
-  \centering
-  \input{figures/case_study_cards}\unskip
-  \note{The case study has three tiers: the phone, the ONU in the home and
-    the OLT at the central office, each running a larger model than the one
-    below it. The phone's and the ONU's energy come from published
-    measurements, and the OLT's we measured ourselves on an NVIDIA L4. We
-    stop at the OLT, since this work is about the access network and a cloud
-    model above 70 billion parameters was beyond our resources. The task is
-    GSM8K, grade-school math with a single-number answer, so every answer is
-    graded exactly. Each tier answered all 1,319 problems once, and the
-    simulation replays those answers with their confidence. The OLT's 91.7\%
-    caps what any policy can reach.}
-  \note{Fala: Aqui temos o nosso estudo de caso, com três camadas. O celular, um
-    OnePlus 15, rodando o Llama 3.2 com 1 bilhão de parâmetros; a ONU,
-    representada por uma Raspberry Pi 5 com um acelerador de IA Hailo-10H,
-    rodando o Qwen2.5 com 1,5 bilhão de parâmetros; e por fim a OLT,
-    representada por um servidor com uma GPU NVIDIA L4, rodando o Qwen2.5 com 7
-    bilhões de parâmetros. Para o celular e a ONU, usamos valores de energia
-    publicados; os da OLT, medimos nós mesmos. Cada modelo respondeu a todos os
-    1.319 problemas de matemática do ensino fundamental do GSM8K, e essas
-    respostas, junto com a confiança de cada uma, foram salvas para o simulador
-    usar. Repare nas acurácias: 47\%, 69\% e 92\%; quanto maior o modelo, mais
-    ele acerta. Deixamos a nuvem de fora por dois motivos: o foco do trabalho é
-    a rede de acesso, que termina na OLT, e medir um modelo de nuvem, com mais de
-    70 bilhões de parâmetros, exigiria um cluster de GPUs. Mas a política não
-    depende do número de camadas, então a nuvem seria só mais um nível.}
-\end{frame}
-
-\stage{2}
 \begin{frame}
   \frametitle{The Confidence Test}
   \centering
@@ -465,7 +432,7 @@
     subir, então outro teste poderia entrar no lugar.}
 \end{frame}
 
-\stage{2}
+\stage{1}
 \begin{frame}
   \frametitle{Expected Energy}
   % The two quantities WattLadder's decision rests on, by their purpose (no
@@ -519,7 +486,7 @@
     token vêm do modelo de energia, que eu mostro daqui a pouco.}
 \end{frame}
 
-\stage{2}
+\stage{1}
 \begin{frame}
   \frametitle{WattLadder}
   % The decision alone, large: the flowchart carries the comparisons each test
@@ -550,6 +517,39 @@
     acima, que pode ser a próxima. Tudo que está em vermelho é o que o
     WattLadder acrescenta; o resto é o offloading recursivo por confiança que já
     existia.}
+\end{frame}
+
+\stage{2}
+\begin{frame}
+  \frametitle{Case Study}
+  % One card per tier, the accuracy as the headline number, and the task in a
+  % band below
+  \centering
+  \input{figures/case_study_cards}\unskip
+  \note{To evaluate WattLadder we built a case study with three tiers: the
+    phone, the ONU in the home and the OLT at the central office, each running
+    a larger model than the one below it. The phone's and the ONU's energy come from published
+    measurements, and the OLT's we measured ourselves on an NVIDIA L4. We
+    stop at the OLT, since this work is about the access network and a cloud
+    model above 70 billion parameters was beyond our resources. The task is
+    GSM8K, grade-school math with a single-number answer, so every answer is
+    graded exactly. Each tier answered all 1,319 problems once, and the
+    simulation replays those answers with their confidence. The OLT's 91.7\%
+    caps what any policy can reach.}
+  \note{Fala: Para avaliar o WattLadder, montamos um estudo de caso com três
+    camadas. O celular, um OnePlus 15, rodando o Llama 3.2 com 1 bilhão de parâmetros; a ONU,
+    representada por uma Raspberry Pi 5 com um acelerador de IA Hailo-10H,
+    rodando o Qwen2.5 com 1,5 bilhão de parâmetros; e por fim a OLT,
+    representada por um servidor com uma GPU NVIDIA L4, rodando o Qwen2.5 com 7
+    bilhões de parâmetros. Para o celular e a ONU, usamos valores de energia
+    publicados; os da OLT, medimos nós mesmos. Cada modelo respondeu a todos os
+    1.319 problemas de matemática do ensino fundamental do GSM8K, e essas
+    respostas, junto com a confiança de cada uma, foram salvas para o simulador
+    usar. Repare nas acurácias: 47\%, 69\% e 92\%; quanto maior o modelo, mais
+    ele acerta. Deixamos a nuvem de fora por dois motivos: o foco do trabalho é
+    a rede de acesso, que termina na OLT, e medir um modelo de nuvem, com mais de
+    70 bilhões de parâmetros, exigiria um cluster de GPUs. Mas a política não
+    depende do número de camadas, então a nuvem seria só mais um nível.}
 \end{frame}
 
 \stage{3}
